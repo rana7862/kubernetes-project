@@ -1,29 +1,112 @@
-                                                 Steps to create this project 
-                                        1- server         
-first i start a server i use local linux server using Virtual box
-                                       2- installation and setting up minikube cluster 
- I install kubectl (which tell kubernetes what to do ) 
- I install docker after kubectl which is the driver ( that is the backend to manage the minikube cluster 
- I install minikube and then start the minikube that create my cluster 
-                                        3-deploying 
-After starting the minikube i enable ingress controler that is used to manage my http traffic outside the cluster 
-then i made a deployment yaml file ( with the help of which i am able to manage my cluster ) then i made service yaml file that is used to give stable connection to my apllication 
-then i set ingress rule which is used to check the request and forward it to correct destination 
-after that i apply all the files 
-after that i edit my /etc/hosts file (this step is imp coz my dns dont exits publically so by doing this i manually tell my browser to pint out to my application whenever i type that address)
-                                                          commands that i used 
-to install kubectl :- curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
-to give excutable permissions :-chmod +x kubectl 
+# Project Setup Guide
+
+## Steps to Create This Project
+
+---
+
+### 1. Server
+I started a server using a **local Linux server** inside **VirtualBox**.
+
+---
+
+### 2. Installation and Setting Up Minikube Cluster
+
+1. **Install `kubectl`** (Kubernetes CLI that tells Kubernetes what to do)
+    ```bash
+    curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
+    chmod +x kubectl
+    sudo mv kubectl /usr/local/bin/
+    kubectl version --client
+    ```
+
+2. **Install Docker** (Driver/backend to manage the Minikube cluster)
+    ```bash
+    sudo apt-get install docker.io
+    ```
+
+3. **Install Minikube**
+    ```bash
+    curl -LO https://storage.googleapis.com/minikube/releases/latest/minikube-linux-amd64
+    sudo install minikube-linux-amd64 /usr/local/bin/minikube
+    minikube version
+    ```
+
+4. **Start Minikube Cluster**
+    ```bash
+    minikube start
+    ```
+
+---
+
+### 3. Deploying
+
+1. **Enable Ingress Controller**  
+   This manages HTTP traffic from outside the cluster.
+    ```bash
+    minikube addons enable ingress
+    ```
+
+2. **Create Deployment YAML File**  
+   (Manages the application in the cluster)
+    ```bash
+    vim nginx.yaml
+    ```
+
+3. **Create Service YAML File**  
+   (Provides a stable connection to the application)
+
+4. **Set Ingress Rule**  
+   (Routes incoming requests to the correct destination)
+
+5. **Apply All YAML Files**
+    ```bash
+    kubectl apply -f nginx.yaml
+    ```
+
+6. **Edit `/etc/hosts` File**  
+   Since the DNS does not exist publicly, this step tells my browser to point to the application whenever I type the address.
+    ```bash
+    sudo vim /etc/hosts
+    ```
+
+7. **Access the Application**
+    ```
+    http://nginx.local
+    ```
+
+---
+
+## Summary of Commands
+
+```bash
+# Install kubectl
+curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
+chmod +x kubectl
 sudo mv kubectl /usr/local/bin/
-to check kubectl is installed or not :-kubectl version --client 
-install docker :- sudo apt-get install docker.io 
-to intstall and set up minikube cluster
+kubectl version --client
+
+# Install Docker
+sudo apt-get install docker.io
+
+# Install Minikube
 curl -LO https://storage.googleapis.com/minikube/releases/latest/minikube-linux-amd64
 sudo install minikube-linux-amd64 /usr/local/bin/minikube
-to check mini kube cluster is install correctly or not -minikube version
-to start a minikube cluster - minikube start 
-to addon and enable ingress controller:- minikube addons enable ingress
-to made yaml file :-vim nginx.yaml 
-to apply yaml file - kubectl apply -f nfinx.yaml
-to add host file vim /etc/hosts 
-to access application - http://nginx.local
+minikube version
+
+# Start Minikube
+minikube start
+
+# Enable Ingress Controller
+minikube addons enable ingress
+
+# Create Deployment YAML
+vim nginx.yaml
+
+# Apply YAML
+kubectl apply -f nginx.yaml
+
+# Edit Hosts File
+sudo vim /etc/hosts
+
+# Access Application
+http://nginx.local
